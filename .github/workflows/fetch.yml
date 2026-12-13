@@ -20,9 +20,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4
-      - name: Fetch (sale prices on Mondays or when asked)
+      - name: Fetch (Boliga sale prices only when asked; Boliga blocks GitHub's servers, so they are refreshed from Kirill's computer instead)
         run: |
-          if [ "$(date -u +%u)" = "1" ] || [ "${{ inputs.sold }}" = "true" ]; then python fetch.py --sold; else python fetch.py; fi
+          if [ "${{ inputs.sold }}" = "true" ]; then python fetch.py --sold; else python fetch.py; fi
       - name: Commit data
         if: always()
         run: |
