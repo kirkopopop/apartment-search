@@ -2,7 +2,7 @@
 
 Writes data/listings.csv, data/pulse.csv and appends to data/history.csv on every run.
 Writes data/comps.csv and data/months.csv when run with --sold (weekly).
-Adds night-time noise per flat (Miljøstyrelsen noise maps, cached in data/noise_cache.csv)
+Adds night-time noise per flat (Miljøstyrelsen noise maps, cached in data/noise_cache_v3.csv)
 and writes data/rates.csv (new household loan rates from Statistics Denmark) on every run.
 """
 import csv, io, json, re, statistics, sys, time
