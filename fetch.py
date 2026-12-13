@@ -2,11 +2,14 @@
 
 Writes data/listings.csv, data/pulse.csv and appends to data/history.csv on every run.
 Writes data/comps.csv and data/months.csv when run with --sold (weekly).
+Adds night-time noise per flat (Miljøstyrelsen noise maps, cached in data/noise_cache.csv)
+and writes data/rates.csv (new household loan rates from Statistics Denmark) on every run.
 """
 import csv, io, json, re, statistics, sys, time
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 import requests
+from math import log, tan, pi
 from bs4 import BeautifulSoup
 
 UA = {"User-Agent": "Mozilla/5.0 (apartment-search personal tool)", "Accept-Language": "da,en;q=0.8"}
@@ -191,6 +194,98 @@ def fetch_sold():
     print(f"sold: {len(S)} sales")
 
 
+# --- Night-time noise (Lnight) from Miljøstyrelsen's strategic noise maps (2022, valid to 2027) ---
+NOISE = {
+    "road": ("org.223.2262a918-aa2b-4e6c-9b93-e77f5f388a08", "envHealthDeterminantMeasure"),   # road, Copenhagen agglomeration
+    "rail": ("org.223.0631c9a5-1a06-4232-b45a-8983a6fd13a0", "envHealthDeterminantMeasure"),   # rail incl. metro, agglomeration
+    "air": ("org.223.a14d7345-0c4a-45ab-8fa8-0f78ecb23f05", "EnvHealthDeterminantMeasure"),    # aircraft, agglomeration
+}
+NOISE_R = 25  # metres: the maps leave buildings blank, so take the loudest band within ~25 m (the noisiest facade)
+
+
+def noise_at(lat, lon):
+    """Lower bound (dB) of the loudest mapped Lnight band within NOISE_R of the point per source; 0 = below the 50 dB mapping threshold."""
+    x = lon * 20037508.34 / 180
+    y = log(tan((90 + lat) * pi / 360)) / (pi / 180) * 20037508.34 / 180
+    out = {}
+    for k, (sid, lyr) in NOISE.items():
+        u = (f"https://haleconnect.com/ows/services/{sid}_wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS={lyr}&QUERY_LAYERS={lyr}"
+             f"&CRS=EPSG:3857&BBOX={x - NOISE_R},{y - NOISE_R},{x + NOISE_R},{y + NOISE_R}&WIDTH=1&HEIGHT=1&I=0&J=0&INFO_FORMAT=text/xml&FEATURE_COUNT=50")
+        t = get(u).text
+        if "FeatureCollection" not in t:
+            raise SystemExit(f"unexpected noise answer for {k}")
+        bands = [int(m) for m in re.findall(r'category[^>]*xlink:href="[^"]*Lnight(\d\d)', t)]
+        out[k] = max(bands) if bands else 0
+    return out
+
+
+def enrich_noise():
+    path = "data/noise_cache.csv"
+    cache = {}
+    try:
+        for r in csv.DictReader(open(path, encoding="utf-8"), delimiter=";"):
+            cache[r["key"]] = r
+    except FileNotFoundError:
+        pass
+    rows = list(csv.DictReader(open("data/listings.csv", encoding="utf-8"), delimiter=";"))
+    new = fails = 0
+    for r in rows:
+        if not r["lat"]:
+            continue
+        key = f"{float(r['lat']):.5f},{float(r['lon']):.5f}"
+        if key not in cache:
+            try:
+                n = noise_at(float(r["lat"]), float(r["lon"]))
+                cache[key] = {"key": key, **{k: str(v) for k, v in n.items()}}
+                new += 1
+                time.sleep(0.2)
+            except SystemExit:
+                fails += 1
+                if fails > 20:
+                    print("noise: too many failures, stopping early", file=sys.stderr)
+                    break
+        c = cache.get(key)
+        r["noise_road"], r["noise_rail"], r["noise_air"] = (c["road"], c["rail"], c["air"]) if c else ("", "", "")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("key;road;rail;air\n" + "".join(f"{c['key']};{c['road']};{c['rail']};{c['air']}\n" for c in sorted(cache.values(), key=lambda c: c["key"])))
+    cols = list(rows[0].keys()) if rows else []
+    with open("data/listings.csv", "w", encoding="utf-8") as f:
+        f.write(";".join(cols) + "\n" + "".join(";".join(str(r[c]) for c in cols) + "\n" for r in rows))
+    print(f"noise: {new} new lookups, {fails} failures, {sum(1 for r in rows if r.get('noise_road') != '')} of {len(rows)} flats have noise")
+
+
+# --- Interest rates on new household loans (Statistics Denmark / Danmarks Nationalbank) ---
+def fetch_rates():
+    def dst(table, variables):
+        r = requests.post("https://api.statbank.dk/v1/data", json={"table": table, "format": "CSV", "lang": "en", "variables": variables}, timeout=40)
+        r.raise_for_status()
+        out = {}
+        for line in r.text.splitlines()[1:]:
+            p = line.split(";")
+            if p[-1] not in ("..", ""):
+                out[(p[4] if table == "DNRNURI" else "bank", p[-2])] = float(p[-1])
+        return out
+    since = (datetime.now(CPH).date() - timedelta(days=400)).strftime("%YM%m")
+    common = [{"code": "INDSEK", "values": ["1400"]}, {"code": "VALUTA", "values": ["DKK"]}, {"code": "LØBETID1", "values": ["ALLE"]}, {"code": "Tid", "values": [f">={since}"]}]
+    m = dst("DNRNURI", common + [{"code": "DATA", "values": ["AL51EFFR"]}, {"code": "RENTFIX", "values": ["S10A", "1A5A", "1M3M"]}, {"code": "LAANSTR", "values": ["ALLE"]}])
+    b = dst("DNRNUPI", common + [{"code": "FORMÅL", "values": ["B"]}, {"code": "DATA", "values": ["EFFR"]}, {"code": "RENTFIX", "values": ["ALLE"]}, {"code": "LAANSTRREPO", "values": ["ALLEAL00"]}])
+    names = {"over 10 years": "fixed_30y", "over 1 year and up to and including 5 years": "adjustable_1_5y", "variable and up to and including 3 months": "variable"}
+    months = sorted({k[1] for k in list(m) + list(b)})
+    lines = ["month;fixed_30y;adjustable_1_5y;variable;bank_home"]
+    for mo in months:
+        v = {"bank_home": b.get(("bank", mo), "")}
+        for (fx, mm), val in m.items():
+            if mm == mo:
+                key = next((n for t, n in names.items() if t in fx.lower().strip(" -")), None)
+                if key:
+                    v[key] = val
+        lines.append(";".join([f"{mo[:4]}-{mo[5:]}"] + [str(v.get(c, "")) for c in ["fixed_30y", "adjustable_1_5y", "variable", "bank_home"]]))
+    if len(lines) < 3:
+        raise SystemExit("no rate data")
+    open("data/rates.csv", "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print("rates:", lines[-1])
+
+
 if __name__ == "__main__":
     status = {"run_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     try:
@@ -198,6 +293,17 @@ if __name__ == "__main__":
         status["listings"] = "ok"
     except SystemExit as e:
         status["listings"] = f"failed: {e}"
+    if status["listings"] == "ok":
+        try:
+            enrich_noise()
+            status["noise"] = "ok"
+        except Exception as e:  # noise is a bonus: never fail the run over it
+            status["noise"] = f"failed: {e}"
+    try:
+        fetch_rates()
+        status["rates"] = "ok"
+    except Exception as e:
+        status["rates"] = f"failed: {e}"
     if "--sold" in sys.argv:
         try:
             fetch_sold()
