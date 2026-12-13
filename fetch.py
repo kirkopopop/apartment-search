@@ -9,7 +9,7 @@ import csv, io, json, re, statistics, sys, time
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 import requests
-from math import log, tan, pi
+from math import log, tan, pi, cos, sin
 from bs4 import BeautifulSoup
 
 UA = {"User-Agent": "Mozilla/5.0 (apartment-search personal tool)", "Accept-Language": "da,en;q=0.8"}
@@ -194,33 +194,70 @@ def fetch_sold():
     print(f"sold: {len(S)} sales")
 
 
-# --- Night-time noise (Lnight) from Miljøstyrelsen's strategic noise maps (2022, valid to 2027) ---
+# --- Night-time noise (Lnight) from Miljøstyrelsen's strategic noise maps (mapped 2022, valid to 2027) ---
 NOISE = {
     "road": ("org.223.2262a918-aa2b-4e6c-9b93-e77f5f388a08", "envHealthDeterminantMeasure"),   # road, Copenhagen agglomeration
     "rail": ("org.223.0631c9a5-1a06-4232-b45a-8983a6fd13a0", "envHealthDeterminantMeasure"),   # rail incl. metro, agglomeration
     "air": ("org.223.a14d7345-0c4a-45ab-8fa8-0f78ecb23f05", "EnvHealthDeterminantMeasure"),    # aircraft, agglomeration
 }
-NOISE_R = 25  # metres: the maps leave buildings blank, so take the loudest band within ~25 m (the noisiest facade)
+NOISE_RING = 15   # metres from the address point: roughly the building's facades
+GML = "{http://www.opengis.net/gml/3.2}"
+
+
+def _zones(xml):
+    """(band, shapely polygon incl. building holes, exterior-only polygon) for each noise zone in a GetFeatureInfo answer."""
+    import xml.etree.ElementTree as ET
+    from shapely.geometry import Polygon
+    root = ET.fromstring(xml)
+    out = []
+    for fm in root.iter(f"{GML}featureMember"):
+        feat = list(fm)[0]
+        cat = next((e.get("{http://www.w3.org/1999/xlink}href", "") for e in feat.iter() if e.tag.endswith("category")), "")
+        m = re.search(r"Lnight(\d\d)", cat)
+        if not m:
+            continue
+        band = int(m.group(1))
+        for patch in feat.iter(f"{GML}PolygonPatch"):
+            ring = lambda e: [tuple(map(float, p)) for p in zip(*[iter(e.find(f".//{GML}posList").text.split())] * 2)]
+            ext = ring(patch.find(f"{GML}exterior"))
+            holes = [ring(i) for i in patch.findall(f"{GML}interior")]
+            out.append((band, Polygon(ext, holes), Polygon(ext)))
+    return out
 
 
 def noise_at(lat, lon):
-    """Lower bound (dB) of the loudest mapped Lnight band within NOISE_R of the point per source; 0 = below the 50 dB mapping threshold."""
+    """Per source: loudest band within NOISE_RING of the point (0 = below the 50 dB mapping threshold).
+    Also the quietest side: the lowest combined band among ring points that are not inside a building."""
+    from shapely.geometry import Point
     x = lon * 20037508.34 / 180
     y = log(tan((90 + lat) * pi / 360)) / (pi / 180) * 20037508.34 / 180
+    k = 1 / cos(lat * pi / 180)  # web-mercator metres are stretched by 1/cos(lat)
+    pts = [Point(x, y)] + [Point(x + NOISE_RING * k * cos(a * pi / 4), y + NOISE_RING * k * sin(a * pi / 4)) for a in range(8)]
+    d = 30 * k
+    per_point = [[0, False] for _ in pts]  # [loudest band over sources, inside a building]
     out = {}
-    for k, (sid, lyr) in NOISE.items():
-        u = (f"https://haleconnect.com/ows/services/{sid}_wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS={lyr}&QUERY_LAYERS={lyr}"
-             f"&CRS=EPSG:3857&BBOX={x - NOISE_R},{y - NOISE_R},{x + NOISE_R},{y + NOISE_R}&WIDTH=1&HEIGHT=1&I=0&J=0&INFO_FORMAT=text/xml&FEATURE_COUNT=50")
+    for src, (sid, lyr) in NOISE.items():
+        u = (f"https://haleconnect.com/ows/services/{sid}_wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS={lyr}&QUERY_LAYERS={lyr}&STYLES="
+             f"&CRS=EPSG:3857&BBOX={x - d},{y - d},{x + d},{y + d}&WIDTH=1&HEIGHT=1&I=0&J=0&INFO_FORMAT=text/xml&FEATURE_COUNT=200")
         t = get(u).text
         if "FeatureCollection" not in t:
-            raise SystemExit(f"unexpected noise answer for {k}")
-        bands = [int(m) for m in re.findall(r'category[^>]*xlink:href="[^"]*Lnight(\d\d)', t)]
-        out[k] = max(bands) if bands else 0
+            raise SystemExit(f"unexpected noise answer for {src}")
+        zones = _zones(t)
+        best = 0
+        for i, p in enumerate(pts):
+            b = max((band for band, poly, _ in zones if poly.covers(p)), default=0)
+            if not b and any(outer.covers(p) for _, _, outer in zones):
+                per_point[i][1] = True  # in a hole of a zone = inside a building
+            per_point[i][0] = max(per_point[i][0], b)
+            best = max(best, b)
+        out[src] = best
+    outside = [b for b, inside in per_point[1:] if not inside]
+    out["quiet"] = min(outside) if outside else ""
     return out
 
 
 def enrich_noise():
-    path = "data/noise_cache.csv"
+    path = "data/noise_cache_v2.csv"
     cache = {}
     try:
         for r in csv.DictReader(open(path, encoding="utf-8"), delimiter=";"):
@@ -238,16 +275,17 @@ def enrich_noise():
                 n = noise_at(float(r["lat"]), float(r["lon"]))
                 cache[key] = {"key": key, **{k: str(v) for k, v in n.items()}}
                 new += 1
-                time.sleep(0.2)
-            except SystemExit:
+            except Exception as e:
                 fails += 1
+                print(f"noise lookup failed at {key}: {e}", file=sys.stderr)
                 if fails > 20:
                     print("noise: too many failures, stopping early", file=sys.stderr)
                     break
         c = cache.get(key)
-        r["noise_road"], r["noise_rail"], r["noise_air"] = (c["road"], c["rail"], c["air"]) if c else ("", "", "")
+        for col, k in [("noise_road", "road"), ("noise_rail", "rail"), ("noise_air", "air"), ("noise_quiet", "quiet")]:
+            r[col] = c[k] if c else ""
     with open(path, "w", encoding="utf-8") as f:
-        f.write("key;road;rail;air\n" + "".join(f"{c['key']};{c['road']};{c['rail']};{c['air']}\n" for c in sorted(cache.values(), key=lambda c: c["key"])))
+        f.write("key;road;rail;air;quiet\n" + "".join(f"{c['key']};{c['road']};{c['rail']};{c['air']};{c['quiet']}\n" for c in sorted(cache.values(), key=lambda c: c["key"])))
     cols = list(rows[0].keys()) if rows else []
     with open("data/listings.csv", "w", encoding="utf-8") as f:
         f.write(";".join(cols) + "\n" + "".join(";".join(str(r[c]) for c in cols) + "\n" for r in rows))
@@ -260,10 +298,9 @@ def fetch_rates():
         r = requests.post("https://api.statbank.dk/v1/data", json={"table": table, "format": "CSV", "lang": "en", "variables": variables}, timeout=40)
         r.raise_for_status()
         out = {}
-        for line in r.text.splitlines()[1:]:
-            p = line.split(";")
-            if p[-1] not in ("..", ""):
-                out[(p[4] if table == "DNRNURI" else "bank", p[-2])] = float(p[-1])
+        for row in csv.DictReader(io.StringIO(r.content.decode("utf-8-sig")), delimiter=";"):
+            if row["INDHOLD"] not in ("..", ""):
+                out[(row.get("RENTFIX", "bank") if table == "DNRNURI" else "bank", row["TID"])] = float(row["INDHOLD"])
         return out
     since = (datetime.now(CPH).date() - timedelta(days=400)).strftime("%YM%m")
     common = [{"code": "INDSEK", "values": ["1400"]}, {"code": "VALUTA", "values": ["DKK"]}, {"code": "LØBETID1", "values": ["ALLE"]}, {"code": "Tid", "values": [f">={since}"]}]
@@ -287,6 +324,10 @@ def fetch_rates():
 
 
 if __name__ == "__main__":
+    if "--noise-test" in sys.argv:  # quick check on known spots
+        for name, la, lo in [("H.C. Andersens Blvd", 55.6745, 12.5700), ("Gertrude Steins Vej 7", 55.63905, 12.58061), ("Ørestads Blvd 61", 55.63320, 12.58162), ("Amager Strandvej 158D", 55.6555, 12.6330), ("Ørnevej 59 (NV)", 55.70201, 12.52855)]:
+            print(name, noise_at(la, lo))
+        sys.exit(0)
     status = {"run_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     try:
         write_listings(fetch_listings())
