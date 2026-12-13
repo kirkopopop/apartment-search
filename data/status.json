@@ -1,5 +1,6 @@
 {
- "run_at": "2026-12-13T09:03:28+00:00",
+ "run_at": "2026-12-13T09:45:57+00:00",
  "listings": "ok",
- "sold": "failed: giving up on https://www.boliga.dk/salg/resultater"
+ "noise": "ok",
+ "rates": "ok"
 }
