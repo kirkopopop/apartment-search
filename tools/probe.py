@@ -1,61 +1,45 @@
-"""One-off exploration of public data services (run in GitHub Actions)."""
-import requests, re, json, sys
+import requests, re, json
 S = requests.Session(); S.headers['User-Agent'] = 'apartment-search-probe/1.0 (private, non-commercial)'
 def get(u, **kw):
     try:
-        r = S.get(u, timeout=40, **kw); print('  ->', r.status_code, r.headers.get('content-type'), len(r.content)); return r
+        r = S.get(u, timeout=30, **kw); print('  ->', r.status_code, r.headers.get('content-type'), len(r.content)); return r
     except Exception as e:
-        print('  !!', e); return None
-def show(title): print('\n=====', title)
+        print('  !!', str(e)[:200]); return None
+def show(t): print('\n=====', t)
+from math import *
+def to3857(lat, lon):
+    x = lon * 20037508.34 / 180; y = log(tan((90 + lat) * pi / 360)) / (pi / 180) * 20037508.34 / 180; return x, y
+SV = {'road_night': 'org.223.2262a918-aa2b-4e6c-9b93-e77f5f388a08', 'rail_night': 'org.223.0631c9a5-1a06-4232-b45a-8983a6fd13a0',
+      'air_night': 'org.223.a14d7345-0c4a-45ab-8fa8-0f78ecb23f05', 'roadmajor_night': 'org.223.a75380f9-cac1-4451-9513-3fce637340b2'}
+r = get(f"https://haleconnect.com/ows/services/{SV['road_night']}_wms?SERVICE=WMS&Request=GetCapabilities")
+print(r.text[:200]); 
+m = re.search(r'<Layer queryable="1".*?</Layer>', r.text, re.S); print(m.group(0)[:1500] if m else 'no queryable layer')
+print('CRS list:', sorted(set(re.findall(r'<CRS>(.*?)</CRS>', r.text)))[:20])
+# test points: busy (H.C. Andersens Boulevard), quiet courtyard-ish (Ørestad Gertrude Steins Vej), Amager Strandvej, Valby
+PTS = {'HCAndersensBlvd': (55.6745, 12.5700), 'GertrudeSteinsVej': (55.6155, 12.5745), 'AmagerStrandvej158': (55.6555, 12.6330), 'Kastrup_airport_edge': (55.6290, 12.6470), 'Valby_Ingrid_Marievej': (55.6600, 12.4940)}
+show('Noise GetFeatureInfo')
+for name, (lat, lon) in PTS.items():
+    x, y = to3857(lat, lon); d = 15
+    for key in ['road_night', 'rail_night', 'air_night']:
+        lyr = 'envHealthDeterminantMeasure' if key != 'air_night' else 'EnvHealthDeterminantMeasure'
+        u = (f"https://haleconnect.com/ows/services/{SV[key]}_wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS={lyr}&QUERY_LAYERS={lyr}"
+             f"&CRS=EPSG:3857&BBOX={x-d},{y-d},{x+d},{y+d}&WIDTH=3&HEIGHT=3&I=1&J=1&INFO_FORMAT=text/plain&FEATURE_COUNT=5")
+        print(name, key); rr = get(u)
+        if rr is not None: print('   ', rr.text[:900].replace('\n', ' | '))
 
-# 1. Noise: find the WMS for road noise in the Copenhagen agglomeration via the INSPIRE catalogue
-show('INSPIRE catalogue search: noise road agglomeration')
-for q in ['DK INSPIRE HH Noise Road - Agglomeration (Lden)', 'DK INSPIRE HH Noise Road - Agglomeration (Lnight)', 'DK INSPIRE HH Noise Rail - Agglomeration (Lden)']:
-    u = 'https://inspire-geoportal.ec.europa.eu/srv/eng/csw?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw:Record&resultType=results&elementSetName=full&constraintLanguage=CQL_TEXT&constraint_language_version=1.1.0&maxRecords=10&constraint=' + requests.utils.quote(f"AnyText LIKE '%{q}%'")
-    print(q); r = get(u)
-    if r is not None:
-        txt = r.text
-        for t in re.findall(r'<dc:title>(.*?)</dc:title>', txt)[:10]: print('   title:', t)
-        for l in sorted(set(re.findall(r'https://haleconnect\.com/ows/services/[^<"\s?]+', txt)))[:10]: print('   wms:', l)
-# also try known road major ones
-show('Known haleconnect WMS capabilities')
-for sid in ['org.223.a75380f9-cac1-4451-9513-3fce637340b2', 'org.223.71b8fc85-f97b-482a-ba0e-76ee6e10ad8c', 'org.223.a14d7345-0c4a-45ab-8fa8-0f78ecb23f05', 'org.223.0631c9a5-1a06-4232-b45a-8983a6fd13a0', 'org.223.2262a918-aa2b-4e6c-9b93-e77f5f388a08']:
-    u = f'https://haleconnect.com/ows/services/{sid}_wms?SERVICE=WMS&Request=GetCapabilities'
-    print(sid); r = get(u)
-    if r is not None and r.ok:
-        print('   service title:', (re.findall(r'<Title>(.*?)</Title>', r.text) or ['?'])[:4])
-        print('   layers:', re.findall(r'<Name>(.*?)</Name>', r.text)[:12])
-        print('   queryable:', re.findall(r'<Layer queryable="(\d)"', r.text)[:5], 'infoformats:', re.findall(r'<GetFeatureInfo>.*?</GetFeatureInfo>', r.text, re.S)[0][:400] if '<GetFeatureInfo>' in r.text else '')
+show('Plandata alternatives')
+for u in ['http://inspire.plandata.dk/geoserver/ows?service=wfs&version=1.0.0&request=GetCapabilities',
+          'https://gisp.bpst.dk/ows?service=WFS&version=1.1.0&request=GetCapabilities',
+          'https://geoserver.plandata.dk/geoserver/wfs?service=WFS&request=GetCapabilities',
+          'https://kort.plandata.dk/', 'https://www.plandata.dk/', 'https://api.plandata.dk/']:
+    print(u); rr = get(u)
+    if rr is not None and rr.ok and 'Capabilities' in rr.text:
+        names = re.findall(r'<Name>(.*?)</Name>', rr.text); print('   ', [n for n in names if re.search('lokalplan', n, re.I)][:30])
 
-# Miljøportal arealinfo noise layers (alternative)
-show('Miljøportal geoserver capabilities (noise)')
-for u in ['https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows?service=WMS&request=GetCapabilities',
-          'https://geoserver.plandata.dk/geoserver/ows?service=WMS&request=GetCapabilities']:
-    print(u); r = get(u)
-    if r is not None and r.ok:
-        names = re.findall(r'<Name>(.*?)</Name>', r.text)
-        print('   n layers', len(names)); print('   noise-ish:', [n for n in names if re.search(r'st(ø|o)j|noise|lden|lnight', n, re.I)][:40])
-
-# 2. Plandata WFS
-show('Plandata WFS')
-r = get('https://geoserver.plandata.dk/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities')
-if r is not None and r.ok:
-    names = re.findall(r'<Name>(.*?)</Name>', r.text)
-    print('   layers:', [n for n in names if re.search(r'lokalplan|kommuneplan', n, re.I)][:40])
-# sample: local plans near Gertrude Steins Vej (Ørestad) 55.617, 12.574 in EPSG:4326 -> bbox small
-for layer in ['pdk:theme_pdk_lokalplan_vedtaget_v', 'pdk:theme_pdk_lokalplan_forslag_v', 'pdk:theme_pdk_lokalplan_vedtaget', 'pdk:theme_pdk_lokalplan_forslag']:
-    u = ('https://geoserver.plandata.dk/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=' + layer +
-         '&outputFormat=application/json&count=3&srsName=EPSG:4326&bbox=55.612,12.566,55.622,12.582,urn:ogc:def:crs:EPSG::4326')
-    print(layer); r = get(u)
-    if r is not None and r.ok and r.text.startswith('{'):
-        j = r.json(); print('   n:', j.get('numberMatched'), j.get('totalFeatures'))
-        for f in j.get('features', [])[:3]: print('   props:', json.dumps(f['properties'], ensure_ascii=False)[:700])
-    elif r is not None: print('   ', r.text[:300])
-
-# 3. Mortgage rates: Statistics Denmark API — find tables about interest rates on mortgage loans
-show('DST tables about rates')
-r = get('https://api.statbank.dk/v1/tables?lang=en&format=JSON')
-if r is not None and r.ok:
-    for t in r.json():
-        if re.search(r'mortgage|interest rate|lending', t['text'], re.I) and re.search(r'DNR|DNM|MPK|RENT', t['id']):
-            print('  ', t['id'], t['text'], t['latestPeriod'])
+show('DST DNRNURI metadata')
+rr = get('https://api.statbank.dk/v1/tableinfo/DNRNURI?lang=en&format=JSON')
+if rr is not None and rr.ok:
+    for v in rr.json()['variables']: print('  ', v['id'], v['text'], [ (x['id'], x['text']) for x in v['values'][:40]])
+rr = get('https://api.statbank.dk/v1/tableinfo/DNRENTD?lang=en&format=JSON')
+if rr is not None and rr.ok:
+    for v in rr.json()['variables']: print('  ', v['id'], v['text'], [ (x['id'], x['text']) for x in v['values'][:60]])
