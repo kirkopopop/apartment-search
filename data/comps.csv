@@ -1,0 +1,241 @@
+level;key;sales;median_kr_m2;p25_kr_m2;p75_kr_m2;median_ask_to_sold_pct
+all;all;1401;73170;62222;86343;-2
+group;1000;42;97368;79360;107480;-3
+group;1500;157;92593;88095;98780;-2
+group;2000;69;73485;65889;79663;0
+group;2150;80;93310;87230;106019;-3
+group;2200;20;81171;71960;86254;-2
+group;2300;498;68451;59817;78571;-2
+group;2400;38;66506;62292;71328;-3
+group;2450;190;77224;72346;84806;-2
+group;2500;98;67862;63521;72094;-2
+group;2610;43;51389;49301;53977;-2
+group;2700;18;60683;50954;64127;-1
+group;2720;4;61089;59727;62327;-2
+group;2770;23;51563;47937;54424;-1
+group;2791;6;55483;53050;56165;-4
+group;2800;17;64516;48628;70642;-3
+group;2830;11;50000;48239;59715;-1
+group;2860;48;44328;42529;50770;-2
+group;2880;15;48333;38434;53414;-2
+group;2900;24;78674;74572;112805;-5
+zip;1401;4;97698;92526;107747;-4
+zip;1402;3;81250;80556;86295;-2
+zip;1408;4;89050;86306;91764;-1
+zip;1432;10;72677;71177;73005;-2
+zip;1436;16;107152;101125;121324;-3
+zip;1561;36;88967;84861;92172;-2
+zip;1674;6;86137;84190;88285;-1
+zip;1799;112;95584;90559;100659;-2
+zip;2000;69;73485;65889;79663;0
+zip;2150;80;93310;87230;106019;-3
+zip;2200;20;81171;71960;86254;-2
+zip;2300;498;68451;59817;78571;-2
+zip;2400;38;66506;62292;71328;-3
+zip;2450;190;77224;72346;84806;-2
+zip;2500;98;67862;63521;72094;-2
+zip;2610;43;51389;49301;53977;-2
+zip;2700;18;60683;50954;64127;-1
+zip;2720;4;61089;59727;62327;-2
+zip;2770;23;51563;47937;54424;-1
+zip;2791;6;55483;53050;56165;-4
+zip;2800;17;64516;48628;70642;-3
+zip;2830;11;50000;48239;59715;-1
+zip;2860;48;44328;42529;50770;-2
+zip;2880;15;48333;38434;53414;-2
+zip;2900;24;78674;74572;112805;-5
+street;Else Alfelts Vej|2300;12;58117;55841;63327;-2
+street;Lyneborggade|2300;4;73132;71065;75462;-2
+street;Belgiensgade|2300;3;77273;68182;79546;-5
+street;Ørestads Boulevard|2300;35;55147;50200;57898;-2
+street;C.F. Møllers Allé|2300;39;61194;58172;64135;-2
+street;Ejler Billes Allé|2300;6;61492;59768;62168;-1
+street;Amagerfælledvej|2300;20;64149;62500;121871;-2
+street;Digevej|2300;4;59270;57558;60209;-3
+street;Strandlodsvej|2300;20;68742;67716;76096;-2
+street;Richard Mortensens Vej|2300;21;55670;47368;63571;-2
+street;Robert Jacobsens Vej|2300;40;58202;53712;60887;-2
+street;Weidekampsgade|2300;17;77528;76389;79592;-2
+street;Amager Strandvej|2300;12;73531;69334;88630;-3
+street;Øresundsvej|2300;8;69031;66688;73680;-4
+street;Oldenborggade|2300;5;78155;77397;78155;-2
+street;Carl Th. Zahles Gade|2300;9;72009;68802;73370;0
+street;Ved Amagerbanen|2300;8;77143;73465;79465;-1
+street;Hilmar Baunsgaards Boulevard|2300;7;74430;71948;75760;-3
+street;Thorshavnsgade|2300;4;78549;75008;83312;-1
+street;Klaksvigsgade|2300;10;77307;74706;83389;-1
+street;Lergravsvej|2300;2;68280;67984;68575;
+street;Axel Heides Gade|2300;2;85433;80102;90763;-2
+street;Edvard Thomsens Vej|2300;24;54811;50814;60077;-2
+street;Jens Otto Krags Gade|2300;20;83425;75820;87129;-1
+street;Hannemanns Allé|2300;2;55029;51565;58493;-1
+street;Islands Brygge|2300;46;91228;86659;98114;-1
+street;Bremensgade|2300;2;64996;64574;65419;1
+street;Knud Kristensens Gade|2300;11;81081;76514;87451;-7
+street;Myggenæsgade|2300;12;76867;74521;79461;-2
+street;Sundby Parkvej|2300;5;74316;68377;84351;-1
+street;Drechselsgade|2300;3;84027;82058;92014;-2
+street;Rundholtsvej|2300;11;83960;78357;98400;-2
+street;Krimsvej|2300;7;84950;76808;86393;-1
+street;Rued Langgaards Vej|2300;6;71744;70701;75679;-1
+street;Vermlandsgade|2300;2;70979;70843;71114;-2
+street;Tom Kristensens Vej|2300;6;73551;68870;74312;-1
+street;Øresund Parkvej|2300;10;71734;69096;73122;0
+street;Artillerivej|2300;6;77427;76634;78131;-1
+street;H.C. Hansens Gade|2300;2;80945;80237;81654;2
+street;Hans Hedtofts Gade|2300;4;66169;64890;69996;1
+street;Doris Lessings Vej|2300;5;59494;55556;62821;2
+street;Finlandsgade|2300;3;61842;59991;64613;-2
+street;Markmandsgade|2300;4;72442;70108;73031;-2
+street;Sundholmsvej|2300;2;64464;63766;65162;-1
+street;Andrei Sakharovs Vej|2450;8;85724;80206;117307;-2
+street;Oscar Pettifords Vej|2450;9;86607;82258;89286;0
+street;Teglholm Tværvej|2450;5;70588;70353;72353;-3
+street;Cylindervej|2450;13;74444;72344;80921;-1
+street;Teglholmsgade|2450;23;73980;70282;75270;0
+street;Teglholm Allé|2450;9;70699;69676;77419;-1
+street;Dieselvej|2450;9;70213;69293;71685;-2
+street;Kenny Drews Vej|2450;19;76190;71985;81868;-3
+street;Ben Websters Vej|2450;6;79378;74861;80912;-1
+street;Peter Holms Vej|2450;5;78032;75704;81383;-2
+street;Willy Brandts Vej|2450;10;88196;83681;92158;-1
+street;Monica Zetterlunds Vej|2450;4;76022;74747;78215;-1
+street;Martin Luther Kings Vej|2450;13;90074;84762;103093;-2
+street;George Marshalls Vej|2450;18;91992;83646;98403;-2
+street;Frederikskaj|2450;10;76092;74589;80754;-1
+street;Alliancevej|2450;5;73529;71429;78107;0
+street;A.C. Meyers Vænge|2450;8;76162;70695;77385;-1
+street;Dexter Gordons Vej|2450;6;79832;78683;81577;-2
+street;Thad Jones Vej|2450;2;87550;86185;88914;-5
+street;Sluseholmen|2450;2;72573;71236;73911;-1
+street;Ernie Wilkins Vej|2450;4;77103;70389;83036;-1
+street;Kløverbladsgade|2500;6;67097;64380;67606;-1
+street;Kongeæblevej|2500;5;68110;63636;82692;-2
+street;Buster Larsens Vej|2500;2;55254;53999;56508;2
+street;Paradisæblevej|2500;12;64852;61593;68228;-2
+street;Carl Jacobsens Vej|2500;3;63776;61379;65173;-1
+street;Ingrid Marievej|2500;21;73000;70000;73969;-1
+street;Taffelæblevej|2500;2;66429;64643;68214;-1
+street;Ebbe Rodes Allé|2500;4;63785;62981;63927;-2
+street;Clara Pontoppidans Vej|2500;7;71333;70673;71786;-1
+street;Valby Maskinfabriksvej|2500;5;72560;71930;72941;-1
+street;Ib Schønbergs Allé|2500;3;61494;60774;63543;-2
+street;Karin Nellemoses Vej|2500;3;68023;66756;69276;2
+street;Tove Maës Vej|2500;7;67798;63274;68754;-2
+street;Elstarvej|2500;2;72881;72515;73248;1
+street;Løgæblevej|2500;4;71324;70625;71943;0
+street;Poul Reichhardts Vej|2500;2;62134;61607;62660;-1
+street;Vigerslevvej|2500;2;53023;50123;55924;-2
+street;Tranevej|2400;8;65324;62058;66704;-1
+street;Glentevej|2400;5;68889;66667;70238;-4
+street;Gråspurvevej|2400;12;62361;60063;66012;-1
+street;Rebslagervej|2400;2;74892;74032;75753;-3
+street;Bispevej|2400;4;72810;71956;75570;-1
+street;Rentemestervej|2400;3;66522;57899;69009;-3
+street;Lundedalsvej|2400;2;65269;62531;68006;-3
+street;Kildepladsen|1799;4;100608;95835;106176;-2
+street;Ny Carlsberg Vej|1799;3;92593;83358;97638;-2
+street;Købkes Plads|1799;3;87113;86477;94178;-1
+street;Gærtorvet|1799;2;96028;92061;99994;-3
+street;Havneholmen|1561;36;88967;84861;92172;-2
+street;Thorvald Bindesbølls Plads|1799;7;101092;97484;110469;0
+street;Flaskehalsen|1799;8;95498;94933;97153;-2
+street;Paulas Passage|1799;6;97132;91983;99900;-2
+street;Fadet|1799;31;97541;93975;102573;-3
+street;Pasteursvej|1799;3;90970;90666;92048;1
+street;Bag Elefanterne|1799;15;98148;96752;105293;-2
+street;Constantin Hansens Gade|1799;8;91933;89723;93972;-2
+street;Gamle Carlsberg Vej|1799;2;88068;85852;90284;-3
+street;Vesterfælledvej|1799;5;98810;94898;100542;0
+street;J.C. Jacobsens Gade|1799;4;90588;88862;92110;
+street;Enghavevej|1674;6;86137;84190;88285;-1
+street;Bohrsgade|1799;6;84769;82935;87237;3
+street;Malttorvet|1799;2;95199;94286;96111;
+street;Edvard Falcks Gade|1569;2;87129;86944;87315;-2
+street;Dunkerquegade|2150;12;118051;105075;129022;-2
+street;Calaisgade|2150;2;87883;87691;88074;-4
+street;Sundkaj|2150;30;91405;86056;104913;-2
+street;Trelleborggade|2150;11;92157;90314;95383;-4
+street;Århusgade|2150;2;90292;87594;92990;2
+street;Antwerpengade|2150;2;82152;81561;82742;-1
+street;Murmanskgade|2150;3;119820;104782;121622;-2
+street;Dover Passage|2150;3;79902;77259;87745;-3
+street;Helsinkigade|2150;4;79102;76518;83872;1
+street;Fortkaj|2150;3;104412;95410;106196;-3
+street;Sankt Petersborg Plads|2150;2;94292;92867;95718;-3
+street;Tallinngade|2150;5;96835;93125;97500;-2
+street;Sigynsgade|2200;3;71970;71950;75408;-2
+street;Bjelkes Allé|2200;4;66561;62428;71476;-2
+street;Blegdamsvej|2200;5;89773;89506;90449;1
+street;Søllerødgade|2200;4;82872;81476;85370;
+street;Papirøen|1436;16;107152;101125;121324;-3
+street;Overgaden Neden Vandet|1414;2;106858;105856;107859;-4
+street;Danneskiold-Samsøes Allé|1434;2;103354;101677;105030;-3
+street;Strandgade|1401;4;97698;92526;107747;-4
+street;Margretheholmsvej|1432;10;72677;71177;73005;-2
+street;Wildersgade|1408;4;89050;86306;91764;-1
+street;Ålekistevej|2720;2;60188;59281;61094;-2
+street;Frederikssundsvej|2700;7;46721;43221;54943;-2
+street;Ringholmvej|2700;8;62666;61057;64709;-1
+street;Kildebrøndevej|2700;2;74164;72419;75909;
+street;A.D. Jørgensens Vej|2000;8;67133;63820;70150;0
+street;Dirch Passers Allé|2000;7;66619;64997;77721;
+street;Fuglebakkevej|2000;3;82022;81115;82626;3
+street;Porcelænshaven|2000;5;104247;91860;106522;1
+street;Borups Alle|2000;6;66345;65248;67548;-3
+street;Borgmester Fischers Vej|2000;5;68564;68442;74938;0
+street;Preben Kaas' Vænge|2000;4;65828;64647;68109;3
+street;Flintholm Alle|2000;6;63663;62902;65227;2
+street;Mariendalsvej|2000;8;75487;74740;77029;-1
+street;Nimbusparken|2000;5;78193;76364;80917;-1
+street;Søndre Fasanvej|2000;3;68391;66092;69365;-1
+street;Nitivej|2000;2;81003;80274;81731;1
+street;Tuborg Sundpark|2900;2;92255;84461;100049;
+street;Heslegårdsvej|2900;3;64368;64151;65180;-5
+street;Tuborg Havnepark|2900;10;118034;108693;128105;-5
+street;Hellerupvej|2900;3;76218;72038;77752;0
+street;Lundedalsvej|2900;2;70098;66218;73977;-4
+street;Telefonvej|2860;4;52851;50949;53673;-2
+street;Gyngemose Parkvej|2860;30;43402;42272;44978;-3
+street;Niels Finsens Alle|2860;3;54643;54078;61017;-1
+street;Søborg Hovedgade|2860;7;53286;51735;54546;0
+street;Lykkens Minde|2860;2;39167;38953;39381;-4
+street;Bagsværd Hovedgade|2880;9;40476;36286;55357;-1
+street;Vadstrupvej|2880;3;48333;43626;49258;1
+street;Granvej|2880;3;51471;50736;57102;-3
+street;Nørgaardsvej|2800;2;61489;59976;63003;-5
+street;Rønne Alle|2800;2;73590;72116;75064;-1
+street;Dronningens Vænge|2800;3;73529;73388;74923;-3
+street;Baune Alle|2800;4;45183;44226;46536;-5
+street;Mortonsvej|2800;3;70455;69570;70491;-2
+street;Hollandsvej|2800;2;50398;49513;51283;0
+street;Hummeltoftevej|2830;7;58032;47525;59715;4
+street;Astilbehaven|2830;2;49063;48594;49531;-1
+street;Rødovrevej|2610;10;49658;48583;53531;-1
+street;Plantagevej|2610;8;51297;50458;52542;-2
+street;Kaffevej|2610;14;52705;50103;53909;-2
+street;Mokkavej|2610;4;49342;47244;50600;-1
+street;Slotsherrensvej|2610;2;57681;57305;58058;-1
+street;Egegårdsvej|2610;2;49554;49551;49556;4
+street;Glamsbjergvej|2770;8;46537;41731;48728;-1
+street;Knarreborgvej|2770;4;50303;49229;51835;-1
+street;Englandsvej|2770;6;53335;52113;55647;-3
+street;Bryrupvej|2770;2;54878;54225;55532;1
+street;Ved Stationen|2770;2;54947;54788;55105;-2
+street;Engvej|2791;5;55057;52381;55909;-1
+group;2100;102;78188;72951;86791;-2
+zip;2100;102;78188;72951;86791;-2
+street;Indiakaj|2100;9;84427;70874;87857;-5
+street;Langelinie Allé|2100;2;81040;77920;84161;1
+street;Venøgade|2100;8;77998;71820;82171;2
+street;Helsingborggade|2100;3;74786;73538;79532;5
+street;Viborggade|2100;3;73810;72814;81784;
+street;Amerika Plads|2100;28;75410;72492;79606;-2
+street;Midtermolen|2100;7;83740;75967;85878;-3
+street;Scherfigsvej|2100;11;93496;82218;97344;2
+street;Rosenvængets Hovedvej|2100;3;89000;88250;94875;-2
+street;Pakhusvej|2100;7;73762;72323;75647;-1
+street;Nygårdsvej|2100;6;78462;76250;80733;-2
+street;Kalkbrænderihavnsgade|2100;4;74395;74011;75532;-1
+street;Stadens Vænge|2100;2;58698;53516;63881;-4
+street;Dampfærgevej|2100;3;85461;63279;88068;-16

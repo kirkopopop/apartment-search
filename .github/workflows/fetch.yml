@@ -1,0 +1,33 @@
+name: Fetch apartment data
+on:
+  schedule:
+    - cron: "37 9 * * *"   # daily ~10:37 Copenhagen (GitHub may start it late)
+  workflow_dispatch:
+    inputs:
+      sold:
+        description: "Also refresh Boliga sale prices"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - name: Fetch (sale prices on Mondays or when asked)
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ inputs.sold }}" = "true" ]; then python fetch.py --sold; else python fetch.py; fi
+      - name: Commit data
+        if: always()
+        run: |
+          git config user.name "apartment-bot"
+          git config user.email "apartment-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Data $(date -u +%F)"
+          git push
