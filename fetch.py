@@ -224,41 +224,31 @@ def _zones(xml):
     return out
 
 
+NOISE_R = 20  # metres around the address point (usually the entrance, so this reads the street side)
+
+
 def noise_at(lat, lon):
-    """Night noise at the building's facades. From the address point, walk out in 8 directions until leaving the building
-    (buildings are holes in the noise zones), then read the band 2 m outside. Per source: the loudest facade
-    (0 = below the 50 dB mapping threshold). 'quiet': the quietest facade, all sources combined."""
+    """Per source: the loudest night-noise band (Lnight lower bound, dB) whose zone reaches within NOISE_R of the
+    address point; 0 = below the 50 dB mapping threshold. Zones are tested geometrically, holes included."""
     from shapely.geometry import Point
     x = lon * 20037508.34 / 180
     y = log(tan((90 + lat) * pi / 360)) / (pi / 180) * 20037508.34 / 180
     k = 1 / cos(lat * pi / 180)  # web-mercator metres are stretched by 1/cos(lat)
-    d = 110 * k
-    zones = {}
+    circle = Point(x, y).buffer(NOISE_R * k, 16)
+    d = 60 * k
+    out = {}
     for src, (sid, lyr) in NOISE.items():
         u = (f"https://haleconnect.com/ows/services/{sid}_wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS={lyr}&QUERY_LAYERS={lyr}&STYLES="
              f"&CRS=EPSG:3857&BBOX={x - d},{y - d},{x + d},{y + d}&WIDTH=1&HEIGHT=1&I=0&J=0&INFO_FORMAT=text/xml&FEATURE_COUNT=300")
         t = get(u).text
         if "FeatureCollection" not in t:
             raise SystemExit(f"unexpected noise answer for {src}")
-        zones[src] = _zones(t)
-    allz = [z for Z in zones.values() for z in Z]
-    in_building = lambda p: any(outer.covers(p) and not poly.covers(p) for _, poly, outer in allz)
-    facades = []
-    for a in range(8):
-        dx, dy = cos(a * pi / 4) * k, sin(a * pi / 4) * k
-        for step in range(0, 81, 2):
-            p = Point(x + dx * step, y + dy * step)
-            if not in_building(p):
-                facades.append(Point(x + dx * (step + 2), y + dy * (step + 2)) if step else p)
-                break
-    out = {src: max((max((band for band, poly, _ in Z if poly.covers(p)), default=0) for p in facades), default=0) for src, Z in zones.items()}
-    combined = [max(max((band for band, poly, _ in Z if poly.covers(p)), default=0) for Z in zones.values()) for p in facades]
-    out["quiet"] = min(combined) if combined else ""
+        out[src] = max((band for band, poly, _ in _zones(t) if poly.intersects(circle)), default=0)
     return out
 
 
 def enrich_noise():
-    path = "data/noise_cache_v2.csv"
+    path = "data/noise_cache_v3.csv"
     cache = {}
     try:
         for r in csv.DictReader(open(path, encoding="utf-8"), delimiter=";"):
@@ -283,10 +273,10 @@ def enrich_noise():
                     print("noise: too many failures, stopping early", file=sys.stderr)
                     break
         c = cache.get(key)
-        for col, k in [("noise_road", "road"), ("noise_rail", "rail"), ("noise_air", "air"), ("noise_quiet", "quiet")]:
+        for col, k in [("noise_road", "road"), ("noise_rail", "rail"), ("noise_air", "air")]:
             r[col] = c[k] if c else ""
     with open(path, "w", encoding="utf-8") as f:
-        f.write("key;road;rail;air;quiet\n" + "".join(f"{c['key']};{c['road']};{c['rail']};{c['air']};{c['quiet']}\n" for c in sorted(cache.values(), key=lambda c: c["key"])))
+        f.write("key;road;rail;air\n" + "".join(f"{c['key']};{c['road']};{c['rail']};{c['air']}\n" for c in sorted(cache.values(), key=lambda c: c["key"])))
     cols = list(rows[0].keys()) if rows else []
     with open("data/listings.csv", "w", encoding="utf-8") as f:
         f.write(";".join(cols) + "\n" + "".join(";".join(str(r[c]) for c in cols) + "\n" for r in rows))
