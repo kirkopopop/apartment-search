@@ -27,7 +27,7 @@ f05a5657;Vestre Teglgade 10B, 2. mf, 2450 København SV;Sydhavn;2450;6995000;98;
 e4a04927;Ved Amagerbanen, Bolig nr. 46, 4., 2300 København S;Amager / Ørestad;2300;7695000;87;3;88448;122;0;6608;1;A2015;2028;0;;ved-amagerbanen,-bolig-nr.-46-4--2300-koebenhavn-s-532757df-772b-4e50-be6e-348f5c42b03d;55.66884;12.62277
 92441315;Ved Amagerbanen 5, 2., 2300 København S;Amager / Ørestad;2300;7895000;105;4;75190;10;0;6953;1;A2015;2028;0;;ved-amagerbanen-5-2--2300-koebenhavn-s-5e66be20-628d-406b-9c07-d158548faa73;55.66884;12.62277
 f863ee2e;Ved Amagerbanen 5, 1., 2300 København S;Amager / Ørestad;2300;7995000;105;4;76143;10;0;7006;1;A2015;2028;0;;ved-amagerbanen-5-1--2300-koebenhavn-s-934dad07-2d06-4214-b1a8-b13431131838;55.66884;12.62277
-93fcd2e8;Ved Amagerbanen 5, 1. (unit 2), 2300 København S;Amager / Ørestad;2300;7795000;105;4;74238;10;0;6901;1;A2015;2028;0;;ved-amagerbanen-5-1--2300-koebenhavn-s-4c7ea94b-6238-41f2-bc67-3bbedee39db3;55.66884;12.62277
+93fcd2e8;Ved Amagerbanen 5, 1., 2300 København S;Amager / Ørestad;2300;7795000;105;4;74238;10;0;6901;1;A2015;2028;0;;ved-amagerbanen-5-1--2300-koebenhavn-s-4c7ea94b-6238-41f2-bc67-3bbedee39db3;55.66884;12.62277
 3b7e5f95;Valby Maskinfabriksvej 9, 4. tv, 2500 Valby;Valby;2500;5995000;84;3;71369;121;0;3809;1;A2020;2017;0;;valby-maskinfabriksvej-9-4-tv-2500-valby;55.66027;12.51227
 708bc5c6;Valby Maskinfabriksvej 15, 2. th, 2500 Valby;Valby;2500;7495000;117;4;64060;374;0;4994;1;A2020;2017;0;13 Dec, 14:10;valby-maskinfabriksvej-15-2-th-2500-valby;55.66074;12.51252
 5ea72e3c;Tøndergade 12, 2. th, 1752 København V;Vesterbro;1752;7699000;86;3;89523;61;-3.7;4439;1;B;2006;0;13 Dec, 11:00;toendergade-12-2-th-1752-koebenhavn-v;55.67032;12.54335
@@ -127,7 +127,7 @@ d6a04177;Lagergade 38, 5. th, 1799 København V;Vesterbro;1799;7695000;77;3;9993
 b9a58949;Kongelundsvej 51, 1. 1, 2300 København S;Amager / Ørestad;2300;5995000;83;3;72229;65;-7.7;3876;1;C;2006;0;;kongelundsvej-51-1-1-2300-koebenhavn-s;55.63902;12.58935
 b492dee6;Kløverbladsgade 65, 1. tv, 2500 Valby;Valby;2500;6295000;94;3;66968;39;0;3379;1;A2015;2017;0;;kloeverbladsgade-65-1-tv-2500-valby;55.65419;12.51891
 2e5cf465;Klaksvigsgade 7, 4. th, 2300 København S;Amager / Ørestad;2300;7995000;106;3;75425;37;-3.03;5310;1;B;2006;0;13 Dec, 10:00;klaksvigsgade-7-4-th-2300-koebenhavn-s;55.66709;12.58079
-dd669c6a;Kenny Drews Vej 97, 3. tv, 2450 København SV;Sydhavn;2450;6995000;89;3;78596;172;-4.11;4439;1;C;2008;0;;kenny-drews-vej-97-3-tv-2450-koebenhavn-sv;55.64521;12.55172
+dd669c6a;Kenny Drews Vej 97, 3. tv, 2450 København SV;Sydhavn;2450;6995000;89;3;78596;172;-4.11;4439;1;C;2008;0;13 Dec, 15:00;kenny-drews-vej-97-3-tv-2450-koebenhavn-sv;55.64521;12.55172
 74ab196a;Kenny Drews Vej 93, st. tv, 2450 København SV;Sydhavn;2450;5999999;88;3;68182;274;-6.18;4488;1;C;2008;0;;kenny-drews-vej-93-0-tv-2450-koebenhavn-sv;55.64499;12.55151
 a314f4e8;Kenny Drews Vej 9, 3. tv, 2450 København SV;Sydhavn;2450;6995000;92;3;76033;48;-4.11;4573;1;B;2008;0;;kenny-drews-vej-9-3-tv-2450-koebenhavn-sv;55.64571;12.54937
 73b0f00c;Kenny Drews Vej 69, st., 2450 København SV;Sydhavn;2450;6495000;80;3;81188;4;0;4383;1;C;2008;0;13 Dec, 10:00;kenny-drews-vej-69-0--2450-koebenhavn-sv;55.64534;12.55125
