@@ -200,7 +200,6 @@ NOISE = {
     "rail": ("org.223.0631c9a5-1a06-4232-b45a-8983a6fd13a0", "envHealthDeterminantMeasure"),   # rail incl. metro, agglomeration
     "air": ("org.223.a14d7345-0c4a-45ab-8fa8-0f78ecb23f05", "EnvHealthDeterminantMeasure"),    # aircraft, agglomeration
 }
-NOISE_RING = 15   # metres from the address point: roughly the building's facades
 GML = "{http://www.opengis.net/gml/3.2}"
 
 
@@ -226,33 +225,35 @@ def _zones(xml):
 
 
 def noise_at(lat, lon):
-    """Per source: loudest band within NOISE_RING of the point (0 = below the 50 dB mapping threshold).
-    Also the quietest side: the lowest combined band among ring points that are not inside a building."""
+    """Night noise at the building's facades. From the address point, walk out in 8 directions until leaving the building
+    (buildings are holes in the noise zones), then read the band 2 m outside. Per source: the loudest facade
+    (0 = below the 50 dB mapping threshold). 'quiet': the quietest facade, all sources combined."""
     from shapely.geometry import Point
     x = lon * 20037508.34 / 180
     y = log(tan((90 + lat) * pi / 360)) / (pi / 180) * 20037508.34 / 180
     k = 1 / cos(lat * pi / 180)  # web-mercator metres are stretched by 1/cos(lat)
-    pts = [Point(x, y)] + [Point(x + NOISE_RING * k * cos(a * pi / 4), y + NOISE_RING * k * sin(a * pi / 4)) for a in range(8)]
-    d = 30 * k
-    per_point = [[0, False] for _ in pts]  # [loudest band over sources, inside a building]
-    out = {}
+    d = 110 * k
+    zones = {}
     for src, (sid, lyr) in NOISE.items():
         u = (f"https://haleconnect.com/ows/services/{sid}_wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS={lyr}&QUERY_LAYERS={lyr}&STYLES="
-             f"&CRS=EPSG:3857&BBOX={x - d},{y - d},{x + d},{y + d}&WIDTH=1&HEIGHT=1&I=0&J=0&INFO_FORMAT=text/xml&FEATURE_COUNT=200")
+             f"&CRS=EPSG:3857&BBOX={x - d},{y - d},{x + d},{y + d}&WIDTH=1&HEIGHT=1&I=0&J=0&INFO_FORMAT=text/xml&FEATURE_COUNT=300")
         t = get(u).text
         if "FeatureCollection" not in t:
             raise SystemExit(f"unexpected noise answer for {src}")
-        zones = _zones(t)
-        best = 0
-        for i, p in enumerate(pts):
-            b = max((band for band, poly, _ in zones if poly.covers(p)), default=0)
-            if not b and any(outer.covers(p) for _, _, outer in zones):
-                per_point[i][1] = True  # in a hole of a zone = inside a building
-            per_point[i][0] = max(per_point[i][0], b)
-            best = max(best, b)
-        out[src] = best
-    outside = [b for b, inside in per_point[1:] if not inside]
-    out["quiet"] = min(outside) if outside else ""
+        zones[src] = _zones(t)
+    allz = [z for Z in zones.values() for z in Z]
+    in_building = lambda p: any(outer.covers(p) and not poly.covers(p) for _, poly, outer in allz)
+    facades = []
+    for a in range(8):
+        dx, dy = cos(a * pi / 4) * k, sin(a * pi / 4) * k
+        for step in range(0, 81, 2):
+            p = Point(x + dx * step, y + dy * step)
+            if not in_building(p):
+                facades.append(Point(x + dx * (step + 2), y + dy * (step + 2)) if step else p)
+                break
+    out = {src: max((max((band for band, poly, _ in Z if poly.covers(p)), default=0) for p in facades), default=0) for src, Z in zones.items()}
+    combined = [max(max((band for band, poly, _ in Z if poly.covers(p)), default=0) for Z in zones.values()) for p in facades]
+    out["quiet"] = min(combined) if combined else ""
     return out
 
 
