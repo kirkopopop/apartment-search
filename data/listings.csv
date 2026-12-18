@@ -27,7 +27,7 @@ e4a04927;Ved Amagerbanen, Bolig nr. 46, 4., 2300 København S;Amager / Ørestad;
 f863ee2e;Ved Amagerbanen 5, 1., 2300 København S;Amager / Ørestad;2300;7995000;105;4;76143;15;0;7006;1;A2015;2028;0;;ved-amagerbanen-5-1--2300-koebenhavn-s-934dad07-2d06-4214-b1a8-b13431131838;55.66884;12.62277;0;0;0
 93fcd2e8;Ved Amagerbanen 5, 1., 2300 København S;Amager / Ørestad;2300;7795000;105;4;74238;15;0;6901;1;A2015;2028;0;;ved-amagerbanen-5-1--2300-koebenhavn-s-4c7ea94b-6238-41f2-bc67-3bbedee39db3;55.66884;12.62277;0;0;0
 3b7e5f95;Valby Maskinfabriksvej 9, 4. tv, 2500 Valby;Valby;2500;5995000;84;3;71369;126;0;3809;1;A2020;2017;0;20 Dec, 11:15;valby-maskinfabriksvej-9-4-tv-2500-valby;55.66027;12.51227;0;0;0
-708bc5c6;Valby Maskinfabriksvej 15, 2. th, 2500 Valby;Valby;2500;7495000;117;4;64060;379;0;4994;1;A2020;2017;0;19 Dec, 14:30;valby-maskinfabriksvej-15-2-th-2500-valby;55.66074;12.51252;50;0;0
+708bc5c6;Valby Maskinfabriksvej 15, 2. th, 2500 Valby;Valby;2500;7495000;117;4;64060;379;0;4994;1;A2020;2017;0;;valby-maskinfabriksvej-15-2-th-2500-valby;55.66074;12.51252;50;0;0
 5ea72e3c;Tøndergade 12, 2. th, 1752 København V;Vesterbro;1752;7699000;86;3;89523;66;-3.7;4439;1;B;2006;0;;toendergade-12-2-th-1752-koebenhavn-v;55.67032;12.54335;50;0;0
 f634774c;Tranevej 6B, 1. mf, 2400 København NV;Nordvest;2400;6595000;105;4;62810;59;0;4310;1;A2010;2017;0;20 Dec, 10:30;tranevej-6b-1-mf-2400-koebenhavn-nv;55.70157;12.53132;50;0;0
 31865676;Tove Maës Vej 2, 2. th, 2500 Valby;Valby;2500;7395000;106;4;69764;37;0;4434;1;A2020;2017;0;;tove-maes-vej-2-2-th-2500-valby;55.66013;12.51174;0;0;0
@@ -71,7 +71,7 @@ e0da0a5a;Robert Jacobsens Vej 38A, 3. tv, 2300 København S;Amager / Ørestad;23
 2c12496d;Robert Jacobsens Vej 37, 3. tv, 2300 København S;Amager / Ørestad;2300;6195000;102;4;60735;67;0;3487;1;A2015;2017;0;;robert-jacobsens-vej-37-3-tv-2300-koebenhavn-s;55.62094;12.57394;0;0;0
 257d1d17;Robert Jacobsens Vej 37, 2. th, 2300 København S;Amager / Ørestad;2300;5695000;90;3;63278;67;0;2866;1;A2015;2017;0;;robert-jacobsens-vej-37-2-th-2300-koebenhavn-s;55.62094;12.57394;0;0;0
 d1949c94;Robert Jacobsens Vej 35, 3. th, 2300 København S;Amager / Ørestad;2300;6195000;112;4;55312;67;0;3830;1;A2015;2017;0;;robert-jacobsens-vej-35-3-th-2300-koebenhavn-s;55.62108;12.57401;0;0;0
-05dde5ce;Robert Jacobsens Vej 32, 3. tv, 2300 København S;Amager / Ørestad;2300;5595000;96;3;58281;176;0;4495;1;A2015;2019;0;30 Dec, 16:00;robert-jacobsens-vej-32-3-tv-2300-koebenhavn-s;55.62154;12.57343;0;0;0
+05dde5ce;Robert Jacobsens Vej 32, 3. tv, 2300 København S;Amager / Ørestad;2300;5595000;96;3;58281;176;0;4495;1;A2015;2019;0;20 Dec, 15:45;robert-jacobsens-vej-32-3-tv-2300-koebenhavn-s;55.62154;12.57343;0;0;0
 39ddb29c;Robert Jacobsens Vej 22, 1. tv, 2300 København S;Amager / Ørestad;2300;5495000;91;4;60385;98;0;3774;1;A2020;2017;0;;robert-jacobsens-vej-22-1-tv-2300-koebenhavn-s;55.62239;12.57395;50;0;0
 f2d1b70e;Robert Jacobsens Vej 1A, 8. th, 2300 København S;Amager / Ørestad;2300;6995000;124;4;56411;129;-6.67;5456;1;A2020;2017;0;20 Dec, 10:40;robert-jacobsens-vej-1a-8-th-2300-koebenhavn-s;55.62389;12.57572;50;50;0
 4807ea8f;Ringholmvej 18, 4. tv, 2700 Brønshøj;Brønshøj;2700;5750000;88;3;65341;95;-7.18;3567;1;A2010;2018;0;20 Dec, 13:20;ringholmvej-18-4-tv-2700-broenshoej;55.69792;12.50582;0;0;0
@@ -108,10 +108,10 @@ f2e6d8e4;Murmanskgade 11, 1. 2, 2150 Nordhavn;Nordhavn;2150;6949000;83;3;83723;1
 acd423f4;Midtermolen 14, 3. th, 2100 København Ø;Østerbro;2100;7549000;85;3;88812;91;-5.58;5934;1;C;1994;0;20 Dec, 11:00;midtermolen-14-3-th-2100-koebenhavn-oe;55.69719;12.59769;0;0;0
 81e64f3a;Meklenborggade 11, 2. mf, 2300 København S;Amager / Ørestad;2300;7495000;97;3;77268;64;-3.85;4827;1;A2015;2019;0;20 Dec, 13:00;meklenborggade-11-2-mf-2300-koebenhavn-s;55.66511;12.61085;50;0;0
 176d35c5;Lyneborggade 33, st. th, 2300 København S;Amager / Ørestad;2300;5995000;94;3;63777;71;-4.77;5101;1;C;2006;0;20 Dec, 11:15;lyneborggade-33-0-th-2300-koebenhavn-s;55.66387;12.61180;0;0;0
-0ab7e9e3;Linus Paulings Vej 4, 5. th, 2450 København SV;Sydhavn;2450;7995000;94;4;85053;32;-2.44;3124;1;A2020;2020;0;19 Dec, 11:30;linus-paulings-vej-4-5-th-2450-koebenhavn-sv;55.65431;12.55434;0;0;0
-882d449d;Linus Paulings Vej 26, 6. tv, 2450 København SV;Sydhavn;2450;7595000;93;3;81667;112;-2.57;3085;1;A2020;2020;0;19 Dec, 11:15;linus-paulings-vej-26-6-tv-2450-koebenhavn-sv;55.65466;12.55450;0;0;0
+0ab7e9e3;Linus Paulings Vej 4, 5. th, 2450 København SV;Sydhavn;2450;7995000;94;4;85053;32;-2.44;3124;1;A2020;2020;0;23 Dec, 09:30;linus-paulings-vej-4-5-th-2450-koebenhavn-sv;55.65431;12.55434;0;0;0
+882d449d;Linus Paulings Vej 26, 6. tv, 2450 København SV;Sydhavn;2450;7595000;93;3;81667;112;-2.57;3085;1;A2020;2020;0;24 Dec, 09:15;linus-paulings-vej-26-6-tv-2450-koebenhavn-sv;55.65466;12.55450;0;0;0
 1ecab5d4;Linus Paulings Vej 16, 1. th, 2450 København SV;Sydhavn;2450;5995000;68;3;88162;37;0;2474;1;A2020;2020;0;20 Dec, 13:30;linus-paulings-vej-16-1-th-2450-koebenhavn-sv;55.65480;12.55338;0;0;0
-8d6e4d4e;Lily Brobergs Vej 53, 2. tv, 2500 Valby;Valby;2500;7495000;112;4;66920;152;-2.66;5190;1;A2015;2014;0;19 Dec, 14:45;lily-brobergs-vej-53-2-tv-2500-valby;55.65829;12.50981;0;0;0
+8d6e4d4e;Lily Brobergs Vej 53, 2. tv, 2500 Valby;Valby;2500;7495000;112;4;66920;152;-2.66;5190;1;A2015;2014;0;21 Dec, 09:15;lily-brobergs-vej-53-2-tv-2500-valby;55.65829;12.50981;0;0;0
 d6a04177;Lagergade 38, 5. th, 1799 København V;Vesterbro;1799;7695000;77;3;99935;167;0;5605;1;A2015;2025;0;;lagergade-38-5-th-1799-koebenhavn-v;55.66625;12.53634;0;0;0
 00243ca7;Kvintus Allé 14, 3. 3, 2300 København S;Amager / Ørestad;2300;7345000;90;3;81611;14;0;5865;1;B;2006;0;;kvintus-alle-14-3-3-2300-koebenhavn-s;55.65992;12.61904;55;0;0
 1ef382c3;Krimsvej 1B, 8. tv, 2300 København S;Amager / Ørestad;2300;7695000;97;4;79330;88;-8.34;4972;1;A2010;2013;0;20 Dec, 12:50;krimsvej-1b-8-tv-2300-koebenhavn-s;55.66171;12.62945;55;0;0
@@ -138,7 +138,7 @@ d75af67e;Islands Brygge 38A, st. th, 2300 København S;Amager / Ørestad;2300;79
 f9697482;Islands Brygge 36A, 2. 1, 2300 København S;Amager / Ørestad;2300;7800000;101;3;77228;2;0;6478;1;B;2012;0;20 Dec, 10:00;islands-brygge-36a-2-1-2300-koebenhavn-s;55.65894;12.56742;0;0;0
 82362e0f;Ingrid Marievej 66, 13. 1, 2500 Valby;Valby;2500;6795000;94;3;72287;38;0;3677;1;A2020;2021;0;;ingrid-marievej-66-13-1-2500-valby;55.65578;12.50672;0;0;0
 eb5dece3;Ingrid Marievej 66, 1. 1, 2500 Valby;Valby;2500;5995000;93;3;64462;162;-6.25;3616;1;A2020;2021;0;20 Dec, 13:35;ingrid-marievej-66-1-1-2500-valby;55.65578;12.50672;0;0;0
-38b593f9;Ingrid Marievej 26, 2. tv, 2500 Valby;Valby;2500;6295000;89;3;70730;29;0;3668;1;A2020;2020;0;19 Dec, 14:30;ingrid-marievej-26-2-tv-2500-valby;55.65674;12.50400;0;0;0
+38b593f9;Ingrid Marievej 26, 2. tv, 2500 Valby;Valby;2500;6295000;89;3;70730;29;0;3668;1;A2020;2020;0;21 Dec, 09:15;ingrid-marievej-26-2-tv-2500-valby;55.65674;12.50400;0;0;0
 3145c81d;Ingrid Marievej 24, 6. tv, 2500 Valby;Valby;2500;6599000;87;3;75851;18;0;3967;1;A2020;2020;0;20 Dec, 13:00;ingrid-marievej-24-6-tv-2500-valby;55.65681;12.50382;0;0;0
 e706f05a;Ingrid Marievej 20, 4. tv, 2500 Valby;Valby;2500;6995000;101;4;69257;136;-9.1;5059;1;A2020;2020;0;20 Dec, 13:10;ingrid-marievej-20-4-tv-2500-valby;55.65695;12.50346;0;0;0
 9a3fdfd4;Ingrid Marievej 20, 1. tv, 2500 Valby;Valby;2500;6700000;101;4;66337;102;-8.16;4352;1;A2020;2020;0;20 Dec, 13:25;ingrid-marievej-20-1-tv-2500-valby;55.65695;12.50346;0;0;0
