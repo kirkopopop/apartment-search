@@ -1,6 +1,6 @@
 {
- "run_at": "2026-12-25T16:48:16+00:00",
+ "run_at": "2026-12-26T12:24:19+00:00",
  "listings": "ok",
  "noise": "ok",
- "rates": "failed: HTTPSConnectionPool(host='api.statbank.dk', port=443): Max retries exceeded with url: /v1/data (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.statbank.dk', port=443) at 0x7f801e1d0e90>, 'Connection to api.statbank.dk timed out. (connect timeout=40)'))"
+ "rates": "failed: HTTPSConnectionPool(host='api.statbank.dk', port=443): Max retries exceeded with url: /v1/data (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.statbank.dk', port=443) at 0x7f416eca1490>, 'Connection to api.statbank.dk timed out. (connect timeout=40)'))"
 }
