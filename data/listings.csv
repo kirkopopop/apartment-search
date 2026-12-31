@@ -14,7 +14,7 @@ e02f5681;Ørestads Boulevard 57A, 7. 704, 2300 København S;Amager / Ørestad;23
 81e30650;Ørestads Boulevard 37C, 3. th, 2300 København S;Amager / Ørestad;2300;5295000;95;4;55737;38;0;3816;1;A2010;2007;1;;oerestads-boulevard-37c-3-th-2300-koebenhavn-s;55.63840;12.58384;0;50;0
 4572e0b4;Ørestads Boulevard 37B, 7. th, 2300 København S;Amager / Ørestad;2300;6995000;105;4;66619;205;0;4469;1;A2010;2007;1;;oerestads-boulevard-37b-7-th-2300-koebenhavn-s;55.63843;12.58364;0;50;0
 114294c4;Weidekampsgade 35, st., 2300 København S;Amager / Ørestad;2300;7745000;95;4;81526;29;-3.13;5516;1;B;2007;0;;weidekampsgade-35-0--2300-koebenhavn-s;55.66696;12.58266;55;0;0
-c8434f24;Weidekampsgade 35, 4. tv, 2300 København S;Amager / Ørestad;2300;6995000;83;3;84277;1;0;5078;1;B;2007;0;;weidekampsgade-35-4-tv-2300-koebenhavn-s;55.66696;12.58266;55;0;0
+c8434f24;Weidekampsgade 35, 4. tv, 2300 København S;Amager / Ørestad;2300;6995000;83;3;84277;1;0;3894;1;B;2007;0;;weidekampsgade-35-4-tv-2300-koebenhavn-s;55.66696;12.58266;55;0;0
 fe417edc;Viggo Kampmanns Plads 7, 2. th, 2300 København S;Amager / Ørestad;2300;7245000;87;3;83276;189;-7.06;4363;1;A2015;2016;0;3 Jan, 10:00;viggo-kampmanns-plads-7-2-th-2300-koebenhavn-s;55.65493;12.56563;0;0;0
 a58f06d6;Vigerslevvej 35, 1. mf, 2500 Valby;Valby;2500;5695000;99;4;57525;233;0;5281;0;A2010;2014;1;;vigerslevvej-35-1-mf-2500-valby;55.66970;12.49009;65;0;0
 b207ef2c;Vestre Teglgade 6A, 2. tv, 2450 København SV;Sydhavn;2450;6995000;102;4;68578;49;-4.11;5405;1;A2020;2019;0;;vestre-teglgade-6a-2-tv-2450-koebenhavn-sv;55.65375;12.54824;50;0;0
@@ -171,7 +171,7 @@ b5ce6939;Frederiksborgvej 69, 1. mf, 2400 København NV;Nordvest;2400;5695000;74
 d65a04be;Flyndervej 3, 2. tv, 2450 København SV;Sydhavn;2450;7695000;127;3;60591;255;0;6770;0;A2020;2026;0;;flyndervej-3-2-tv-2450-koebenhavn-sv;55.63933;12.54111;0;0;0
 1cf6be69;Flyndervej 3, 2. th, 2450 København SV;Sydhavn;2450;7625000;125;3;61000;255;0;6683;0;A2020;2026;0;;flyndervej-3-2-th-2450-koebenhavn-sv;55.63921;12.54106;0;0;0
 f3991452;Fadet 45, 1. tv, 1799 København V;Vesterbro;1799;7595000;78;3;97372;135;-5;3881;1;A2015;2022;0;;fadet-45-1-tv-1799-koebenhavn-v;55.66517;12.53247;0;0;0
-ae5297d7;Fadet 3, 5. tv, 1799 København V;Vesterbro;1799;7200000;79;4;91139;227;-15.24;4131;1;A2015;2020;0;3 Jan, 10:30;fadet-3-5-tv-1799-koebenhavn-v;55.66544;12.53403;50;0;0
+ae5297d7;Fadet 3, 5. tv, 1799 København V;Vesterbro;1799;6995000;79;4;88544;227;-17.66;4131;1;A2015;2020;0;3 Jan, 10:30;fadet-3-5-tv-1799-koebenhavn-v;55.66544;12.53403;50;0;0
 77515be4;Esthersvej 3, 1. tv, 2900 Hellerup;Hellerup;2900;7990000;108;4;73981;202;-12.15;7304;1;C;2004;0;;esthersvej-3-1-tv-2900-hellerup;55.72800;12.56619;60;0;0
 84670c07;Elstarvej 19, 2. tv, 2500 Valby;Valby;2500;6195000;87;3;71207;1;0;4322;1;A2020;2020;0;3 Jan, 10:20;elstarvej-19-2-tv-2500-valby;55.65617;12.50335;0;0;0
 c8ea97da;Ejler Billes Allé 28, 1. tv, 2300 København S;Amager / Ørestad;2300;5495000;102;4;53873;79;-5.18;5027;1;A2020;2018;0;3 Jan, 14:40;ejler-billes-alle-28-1-tv-2300-koebenhavn-s;55.62261;12.57176;0;0;0
@@ -214,10 +214,9 @@ d8c3aa3d;C.F. Møllers Allé 2A, 5. th, 2300 København S;Amager / Ørestad;2300
 a83c2244;C.F. Møllers Allé 20, 3. tv, 2300 København S;Amager / Ørestad;2300;5995000;99;3;60556;83;-7.7;4611;1;B;2007;0;3 Jan, 13:25;c.f.-moellers-alle-20-3-tv-2300-koebenhavn-s;55.63533;12.57433;55;0;0
 8837a73a;Buster Larsens Vej 5, 3. tv, 2500 Valby;Valby;2500;7295000;108;4;67546;35;0;5039;1;A2015;2014;0;3 Jan, 11:40;buster-larsens-vej-5-3-tv-2500-valby;55.65799;12.50981;0;0;0
 f73524b2;Buster Larsens Vej 1, 3. tv, 2500 Valby;Valby;2500;5598000;93;3;60194;85;-6.67;4881;1;A2015;2014;0;;buster-larsens-vej-1-3-tv-2500-valby;55.65791;12.50941;0;0;0
-d2175ece;Bremensgade 10, 1. th, 2300 København S;Amager / Ørestad;2300;6795000;113;4;60133;36;0;4770;1;A2010;2018;0;;bremensgade-10-1-th-2300-koebenhavn-s;55.66623;12.61575;0;0;0
 2436c59c;Bardenflethsgade 3, st. th, 2300 København S;Amager / Ørestad;2300;6995000;96;4;72865;58;-2.78;4637;1;A2020;2018;0;3 Jan, 10:00;bardenflethsgade-3-0-th-2300-koebenhavn-s;55.66645;12.59310;60;0;0
 dd43de00;Amerika Plads 20, 4. 3, 2100 København Ø;Østerbro;2100;6995000;88;3;79489;150;-4.11;4947;1;B;2007;0;;amerika-plads-20-4-3-2100-koebenhavn-oe;55.69948;12.59432;0;0;0
-94332ec1;Amerika Plads 18, 5. 4, 2100 København Ø;Østerbro;2100;6495000;88;3;73807;101;-7.15;4624;1;B;2007;0;31 Dec, 09:00;amerika-plads-18-5-4-2100-koebenhavn-oe;55.69926;12.59426;0;50;0
+94332ec1;Amerika Plads 18, 5. 4, 2100 København Ø;Østerbro;2100;6495000;88;3;73807;101;-7.15;4624;1;B;2007;0;4 Jan, 09:00;amerika-plads-18-5-4-2100-koebenhavn-oe;55.69926;12.59426;0;50;0
 b0dc7454;Amerika Plads 18, 4. 1, 2100 København Ø;Østerbro;2100;6695000;81;3;82654;410;-4.29;4761;1;B;2007;0;;amerika-plads-18-4-1-2100-koebenhavn-oe;55.69926;12.59426;0;50;0
 0626b3f9;Amagerfælledvej 172, 6. 2, 2300 København S;Amager / Ørestad;2300;6995000;102;3;68578;321;-6.67;6126;1;A2015;2019;0;;amagerfaelledvej-172-6-2-2300-koebenhavn-s;55.65614;12.58988;0;50;0
 0ad1cea9;Amagerfælledvej 118, 3. th, 2300 København S;Amager / Ørestad;2300;6495000;103;4;63058;275;-10.41;4010;1;A2015;2018;0;3 Jan, 10:00;amagerfaelledvej-118-3-th-2300-koebenhavn-s;55.65691;12.59141;0;0;0
@@ -238,7 +237,6 @@ b93fa8ec;Søndre Fasanvej 87C, 3. 2, 2000 Frederiksberg;Frederiksberg;2000;65950
 07ffec33;Nitivej 14, 1. th, 2000 Frederiksberg;Frederiksberg;2000;6750000;85;3;79412;99;-6.18;4848;1;A2010;1997;0;;nitivej-14-1-th-2000-frederiksberg;55.69139;12.53460;0;0;0
 4e326ffe;Nimbusparken 1, 4. 4, 2000 Frederiksberg;Frederiksberg;2000;6995000;81;3;86358;125;-6.67;4544;1;B;2004;0;;nimbusparken-1-4-4-2000-frederiksberg;55.67963;12.51436;0;0;0
 4b573003;Dirch Passers Allé 9, 1. th, 2000 Frederiksberg;Frederiksberg;2000;7195000;95;3;75737;78;-4;5212;1;B;2008;0;;dirch-passers-alle-9-1-th-2000-frederiksberg;55.68336;12.50444;0;0;0
-ba45969e;Dirch Passers Allé 5, 2. th, 2000 Frederiksberg;Frederiksberg;2000;7245000;96;3;75469;100;-9.38;5045;1;B;2008;0;3 Jan, 14:30;dirch-passers-alle-5-2-th-2000-frederiksberg;55.68309;12.50479;0;0;0
 74adeea5;Dirch Passers Allé 5, 1. th, 2000 Frederiksberg;Frederiksberg;2000;6995000;96;3;72865;129;-9.1;5032;1;B;2008;0;;dirch-passers-alle-5-1-th-2000-frederiksberg;55.68309;12.50479;0;0;0
 5d1915fa;Dirch Passers Allé 3, st. th, 2000 Frederiksberg;Frederiksberg;2000;6495000;85;3;76412;127;-13.34;4341;1;B;2008;0;;dirch-passers-alle-3-0-th-2000-frederiksberg;55.68295;12.50498;0;0;0
 f3fd08b4;Dirch Passers Allé 17, 1., 2000 Frederiksberg;Frederiksberg;2000;5495000;83;3;66205;121;-3.51;3788;1;B;2008;0;3 Jan, 14:00;dirch-passers-alle-17-1--2000-frederiksberg;55.68458;12.50221;0;0;0
